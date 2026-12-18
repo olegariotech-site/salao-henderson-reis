@@ -47,7 +47,7 @@
   async function showSlide(delta) {
     const request = ++lastRequest;
     const index = (current + delta + slides.length) % slides.length;
-    const photo = new Image(1122, 1402);
+    const photo = new Image(Number(original.getAttribute('width')), Number(original.getAttribute('height')));
     [photo.src, photo.alt] = slides[index];
     if (index) photo.className = 'art';
     const status = controls.querySelector('[aria-live]');
@@ -63,16 +63,38 @@
     current = index;
     controls.querySelector('b').textContent = String(index + 1).padStart(2, '0');
     controls.style.setProperty('--fraction', (index + 1) / slides.length);
-    controls.querySelector('.slide-note').textContent = index ? 'Imagem ilustrativa · IA' : '';
+    controls.querySelector('.slide-note').textContent = index && !hero.closest('.amber') ? 'Imagem ilustrativa · IA' : '';
     status.textContent = (index + 1) + ' de ' + slides.length + '. ' + photo.alt;
   }
   controls.querySelector('.prev').addEventListener('click', () => showSlide(-1));
   controls.querySelector('.next').addEventListener('click', () => showSlide(1));
   controls.hidden = false;
 
+  // Sem scripts, todas as categorias e os links para as fotos continuam disponíveis.
+  const filters = document.querySelector('.filters');
+  if (filters) {
+    const products = document.querySelectorAll('[data-category]');
+    filters.addEventListener('click', event => {
+      const button = event.target.closest('[data-filter]');
+      if (!button) return;
+      const category = button.dataset.filter;
+      for (const choice of filters.querySelectorAll('button')) {
+        choice.setAttribute('aria-pressed', String(choice === button));
+      }
+      let count = 0;
+      for (const card of products) {
+        card.hidden = category !== 'Todos' && card.dataset.category !== category;
+        if (!card.hidden) count++;
+      }
+      document.getElementById('results').textContent = category + ' · ' + count + (count === 1 ? ' produto' : ' produtos');
+    });
+    filters.hidden = false;
+  }
+
   const dialog = document.querySelector('dialog');
   if (!dialog.showModal) return;
-  const gallery = Array.from(document.querySelectorAll('.mosaic a'));
+  const links = Array.from(document.querySelectorAll('.mosaic a, .product-picture'));
+  let gallery = links;
   let position = 0;
   function view(index) {
     position = (index + gallery.length) % gallery.length;
@@ -83,13 +105,15 @@
     dialog.querySelector('.large').replaceChildren(img);
     dialog.querySelector('[aria-live]').textContent = img.alt + ' · Ilustração por IA';
   }
-  gallery.forEach((link, index) => {
+  links.forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
     link.insertAdjacentHTML('beforeend', '<svg aria-hidden="true"><use href="#expand"/></svg>');
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      view(index);
+      gallery = links.filter(item => !item.closest('[hidden]'));
+      dialog.querySelectorAll('.viewer button').forEach(button => button.hidden = gallery.length === 1);
+      view(gallery.indexOf(link));
       dialog.showModal();
     });
   });

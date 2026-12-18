@@ -62,6 +62,7 @@
     };
     addEventListener('scroll', update, {passive:true});
     addEventListener('resize', update);
+    document.querySelector('.filters')?.addEventListener('click', update);
     update();
   }
 })();
