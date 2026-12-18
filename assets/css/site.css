@@ -374,3 +374,8 @@ footer{flex-wrap:wrap;row-gap:8px}
   .mast .toggle[hidden]+nav{max-width:calc(100% - 113px);gap:0 11px}
   .mast .toggle[hidden]+nav a{font-size:.69rem}
 }
+
+/* Registro documental: proporção original do recorte, sem ampliar excessivamente. */
+.tribute figure{max-width:360px;margin-inline:auto;border:1px solid var(--hairline);padding:12px;background:#15100d}
+.tribute figure img{display:block;width:100%;height:auto;max-width:280px;margin-inline:auto}
+.tribute figure figcaption{position:static;display:block;margin:12px 0 0;padding:0;background:none;color:var(--secondary);font-size:.72rem;line-height:1.5}

@@ -7,11 +7,12 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 PHONE = "5519991556904"
 START_YEAR = 1998
-START_CONFIRMED = False
+START_CONFIRMED = False  # Confirmação direta da data de início da carreira ainda pendente.
+START_REFERENCE = True  # A identidade histórica fornecida pela direção registra 'Desde 1998'.
 YEARS = 28  # Publicação de novembro de 2025, sem extrapolar para o ano atual.
 EMPORIO = "Empório"
-SAME_ADDRESS = False
-DOCUMENT = None  # (imagem local, largura, altura, descrição, crédito autorizado)
+SAME_ADDRESS = True  # Segundo relato presencial da direção: Empório no espaço do salão.
+DOCUMENT = ("assets/images/editorial/henderson-reis-registro-trofeu.webp", 280, 396, "Henderson Reis segurando um troféu dourado", "Registro pessoal de Henderson com troféu · premiação e categoria a confirmar.")
 PRESS = ()  # Pares de título e URL após verificação de identidade e autorização.
 BRAND = "heritage-royal"  # ou signature-classic
 MESSAGES = {
@@ -92,16 +93,16 @@ def catalog():
 def story(html):
     if YEARS is not None and (type(YEARS) is not int or YEARS < 1):
         raise ValueError("Use um inteiro positivo ou None para desativar")
-    seal = "" if START_CONFIRMED else " hidden"
+    seal = "" if START_CONFIRMED or START_REFERENCE else " hidden"
     html = re.sub(r'<span data-since.*?</span>', f'<span data-since{seal}>Desde {START_YEAR}</span>', html)
-    origin = str(START_YEAR) if START_CONFIRMED else "Valinhos"
+    origin = str(START_YEAR) if START_CONFIRMED or START_REFERENCE else "Valinhos"
     html = re.sub(r'<span data-origin>.*?</span>', f'<span data-origin>{origin}</span>', html)
-    label = "Início da trajetória profissional" if START_CONFIRMED else "O ofício de barbeiro"
+    label = "Início da trajetória profissional" if START_CONFIRMED else ("Uma história em Valinhos" if START_REFERENCE else "O ofício de barbeiro")
     html = re.sub(r'<span data-milestone>.*?</span>', f'<span data-milestone>{label}</span>', html)
     experience = ""
     if YEARS:
         experience = (f'<p class="career" data-years="{YEARS}"><b>{YEARS}</b> anos de atuação em Valinhos'
-                      '<small>Segundo a <a href="#reconhecimento">publicação do Óscar da Beleza</a> de novembro de 2025.</small></p>')
+                      '<small>Tempo de atuação citado na <a href="#reconhecimento">publicação do Óscar da Beleza</a> de novembro de 2025.</small></p>')
     html = region(html, "experiência", experience)
     photo = ""
     if DOCUMENT:

@@ -27,14 +27,18 @@ A V0.2 fica em PR draft até homologação e nova autorização da direção. O 
 A [publicação original](https://www.instagram.com/p/DQ4zJ80kU7v/) de [Os Melhores do Ano](https://www.instagram.com/osmelhoresdoanopatenteado/) de 10/11/2025 identifica Henderson como representante de Valinhos e menciona 28 anos de atuação. A cerimônia foi anunciada para 24/11/2025 em Campinas. O texto não confirma o resultado ou a categoria.
 
 - `YEARS` é o número histórico atribuído à publicação. Não incrementar anualmente. Use `None` para ocultar o contador. Sem JavaScript ou com movimento reduzido o valor fica estático.
-- `START_YEAR` guarda a referência de 1998. Deixe `START_CONFIRMED` desativado até confirmação direta do início da carreira. Ao ativá-lo, revise também o dado histórico, o selo e a linha do tempo.
-- Em `DOCUMENT`, só use a foto documental autorizada, com caminho local, dimensões, descrição fiel e crédito. Ela substituirá o ornamento. A pasta de originais não contém a foto do troféu. Mantenha `PRESS` vazio até validar identidade, fontes e autorização.
+- `START_YEAR` guarda a referência de 1998. `START_REFERENCE=True` permite exibir a referência fornecida na identidade histórica. `START_CONFIRMED` continua desativado até confirmação direta da data de início da carreira. Ao confirmar, revise a atribuição do dado histórico, o selo e a linha do tempo.
+- Em `DOCUMENT`, só use a foto documental autorizada, com caminho local, dimensões, descrição fiel e crédito. Ela substituirá o ornamento. O registro documental `henderson-reis-registro-trofeu.webp` é um recorte da fotografia fornecida à OT, com compressão WebP e sem recriação do troféu. A categoria, data e resultado ainda precisam de confirmação; não atribuir automaticamente o troféu à edição de 2025. Mantenha `PRESS` vazio até validar identidade, fontes e autorização.
 
 ### OT Dual Business Experience
 
 O [Empório](http://127.0.0.1:8811/salao-henderson-reis/emporio/) usa o mesmo menu, carrossel, galeria, sistema de movimento e canal de WhatsApp. A página tem a própria paleta e abertura em `assets/css/emporio.css`. A barra móvel consulta produtos. No salão ela agenda horários. Os dois perfis do Instagram ficam no rodapé, sem integração de feed.
 
 - Centralize o nome provisório em `EMPORIO` e os produtos em `PRODUCTS`. A ordem dos itens determina a ordem dos slides secundários identificados em `SLIDES`. Edite as mensagens em `MESSAGES` e `PRODUCT_MESSAGE`. Gere novamente as duas páginas após mudanças. Mantenha os marcadores HTML nas áreas geradas.
-- `SAME_ADDRESS` controla a rota para o endereço do salão. Só habilite após confirmar a localização do Empório. Não reutilize a nota e o QR do salão para produtos.
+- `SAME_ADDRESS` controla a rota para o endereço do salão. Habilitado na demonstração com base no relato presencial da direção, que informa que o Empório fica no mesmo espaço do salão. Confirmar a localização e os horários com o cliente antes da homologação comercial. Não reutilize a nota e o QR do salão para produtos.
 - Os dez WebP de 1000 × 1000 em `assets/images/emporio/` são recriações por IA. O rótulo real prevalece. Para atualizar a vitrine, preserve os originais e exporte em `assets/images/web/emporio/` as miniaturas de 416 × 416 sem o prefixo `emporio-` e a abertura de 744 × 744. Atualize também os textos alternativos. A galeria abre os originais sob demanda. Com JavaScript desligado o navegador pode carregar de imediato imagens com `loading="lazy"`.
 - Valide as seis opções de filtro, a ampliação dentro da categoria e o retorno ao salão em ambas as larguras. Os links de WhatsApp abrem um texto editável. Teste seus parâmetros sem enviar mensagens.
+
+### Retomada Hipásia
+
+Refinamentos documentais e de navegação em branch de desenvolvimento, sem merge. Verificações estáticas de caminhos e WhatsApp, ausência de indexação e consistência de dados. Lighthouse e homologação em navegadores/dispositivos continuam necessários antes da publicação. A aprovação definitiva da identidade, premiação e os horários do Empório permanecem pendentes.
