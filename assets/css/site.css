@@ -87,9 +87,7 @@ figcaption{position:absolute;bottom:12px;left:12px;color:white;background:#0b0b0
 .card{aspect-ratio:.91;align-items:end;justify-content:space-between;padding:clamp(17px,2.2vw,38px);line-height:1.2}
 .card img{z-index:-2}
 .card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0b0b0d 0%,#0b0b0d99 26%,transparent 66%);border:1px solid #edd6ab26}
-.card .illustration{position:absolute;top:12px;left:12px;font:400 .66rem/1.7 var(--body);padding:3px 8px;background:#0b0b0dbf;color:white;letter-spacing:.04em}
 .card span:first-of-type{font:400 clamp(1.48rem,2.6vw,3rem)/1.2 var(--display)}
-.card small{display:block;font:500 .7rem var(--body);color:var(--champagne);letter-spacing:.18em;margin-bottom:10px}
 .card svg,.options svg{transform:rotate(-45deg);align-self:end;color:var(--accent);margin-bottom:6px}
 .note{font-size:.78rem;line-height:1.6;color:var(--secondary);margin-top:20px}
 .booking{border-top:1px solid var(--hairline)}
@@ -116,7 +114,6 @@ address{font-style:normal;margin-top:24px}
 .hours{max-width:29rem;font-size:.94rem;margin-top:24px}
 .hours div{display:flex;justify-content:space-between;gap:10px;padding-block:8px;border-bottom:1px solid var(--hairline)}
 .hours dd{margin:0;font-weight:550}
-footer .credit{gap:.42em;flex-wrap:wrap;justify-content:center}
 @media(max-width:940px){
   .review-links{flex-direction:column;align-items:start;gap:8px}
 }
@@ -379,3 +376,12 @@ footer{flex-wrap:wrap;row-gap:8px}
 .tribute figure{max-width:360px;margin-inline:auto;border:1px solid var(--hairline);padding:12px;background:#15100d}
 .tribute figure img{display:block;width:100%;height:auto;max-width:280px;margin-inline:auto}
 .tribute figure figcaption{position:static;display:block;margin:12px 0 0;padding:0;background:none;color:var(--secondary);font-size:.72rem;line-height:1.5}
+
+/* OT institutional credit — monogram reused verbatim from OT Sales Pro. */
+footer .ot-brand-credit{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;flex-wrap:nowrap;text-align:left;text-decoration:none;color:var(--secondary)}
+footer .ot-brand-credit img{display:block;width:36px;height:36px;object-fit:contain;flex:none}
+footer .ot-brand-credit span{display:flex;flex-direction:column;gap:2px;line-height:1.2}
+footer .ot-brand-credit small{font-size:11px;font-weight:400}
+footer .ot-brand-credit strong{font-size:14px;font-weight:650;color:var(--ivory);letter-spacing:0}
+footer .ot-brand-credit:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:760px){footer .ot-brand-credit img{width:32px;height:32px}}
