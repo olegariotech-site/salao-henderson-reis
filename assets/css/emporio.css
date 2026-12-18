@@ -1,0 +1,103 @@
+.amber{
+  --onyx:#21170F;--bronze:#795337;--champagne:#C99B58;--ivory:#F5E5CD;
+  --head:clamp(84px,8vw,118px);--accent:#e7bc7c;--secondary:#ebd6bb;
+  --hairline:#c99b5866;--surface:#2d2015;
+}
+.amber .ivory{--ink:#21170F;--accent:#724522;--secondary:#5d422e;--hairline:#79533766}
+.amber body{background:repeating-linear-gradient(93deg,#79533708 0 1px,transparent 1px 8px),var(--onyx)}
+.amber .hero{background:radial-gradient(ellipse at 30% 43%,#412817,transparent 50%),#1c130e}
+.amber .hero:before{background:repeating-linear-gradient(95deg,#d3995506 0 1px,transparent 1px 6px)}
+.amber .hero-photo{inset:0 0 0 39%;mask-image:linear-gradient(90deg,transparent,#000 37%)}
+.amber .hero-photo img{object-position:50% 52%}
+.amber .hero:after{background:linear-gradient(180deg,#190e07ed,transparent 29%,transparent 68%,#140c06e8),linear-gradient(90deg,transparent 34%,#1c130e99 47%,transparent 67%)}
+.amber nav a,.back{display:flex;gap:9px;align-items:center;font-size:.86rem;font-weight:500}
+.back{min-height:46px}
+.back svg,.amber nav svg{width:19px;color:var(--accent)}
+.amber h1{position:relative;width:fit-content;font-size:clamp(5rem,9.5vw,11.4rem);line-height:1.13;letter-spacing:-.06em;margin:18px 0}
+.amber .dust{inset:-20% -16%}
+.flavor{font:italic 400 clamp(1.85rem,3.1vw,3.8rem)/1.24 var(--display);letter-spacing:-.035em}
+.amber .lead{max-width:min(39vw,28em);margin:26px 0 0;font-size:clamp(.95rem,1.15vw,1.2rem);color:#f4e6d6}
+.amber .gold{background:linear-gradient(115deg,#f5d39c,#c99b58)}
+.amber .primary svg{width:19px;transform:rotate(90deg)}
+.amber .place{font-size:.62rem;letter-spacing:.18em}
+.amber .heading>p{font-size:.86rem;max-width:39em}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 clamp(30px,3vw,52px)}
+.filters button{padding:10px clamp(16px,2.1vw,34px);min-height:46px;border:1px solid var(--hairline);border-radius:2px;font:550 .83rem var(--body)}
+.filters button[aria-pressed=true]{background:var(--onyx);color:var(--ivory);border-color:var(--onyx)}
+.products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(40px,5vw,78px) clamp(16px,2vw,36px)}
+.products article{display:flex;flex-direction:column;align-items:start;min-width:0}
+.product-picture{display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#6f482b}
+.product-picture img{width:100%;height:100%}
+.product-picture svg{right:10px;bottom:10px;width:36px;height:36px;padding:9px}
+.products small{font:600 .64rem var(--body);text-transform:uppercase;color:var(--accent);letter-spacing:.19em;margin:22px 0 10px}
+.products h3{font:400 clamp(1.36rem,1.73vw,2.15rem)/1.16 var(--display);letter-spacing:-.03em;text-wrap:pretty;margin:0 0 14px}
+.products .text-link{width:100%;justify-content:start;border-top:1px solid var(--hairline);border-bottom:0;min-height:48px;margin-top:auto}
+#contato p:not(.eyebrow){color:var(--secondary);max-width:32em;margin:26px auto 0}
+#contato a{margin:30px 16px 0}
+.amber .viewer{justify-content:space-evenly}
+.amber dialog{width:min(92vw,780px)}
+@media(max-width:1140px){
+  .products{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:940px){
+  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .amber .hero-photo{left:36%;right:-11%}
+  .amber .hero:after{background:linear-gradient(180deg,#190e07ed,transparent 28%,transparent 68%,#140c06e8),linear-gradient(90deg,transparent 20%,#1c130ea6 48%,transparent 76%)}
+  .amber .hero-actions{gap:10px}
+  .amber .lead{max-width:43vw}
+  .amber h1{font-size:10vw}
+  .flavor{font-size:3.55vw}
+  .amber .intro .eyebrow{font-size:.58rem}
+  .amber .hero-inner{min-height:max(670px,100svh)}
+}
+@media(max-width:740px){
+  .amber{--head:74px}
+  .amber .mast{background:none}
+  .amber .hero-photo{inset:0 0 auto;height:65%;mask-image:none}
+  .amber .hero-photo img{object-position:center 40%}
+  .amber .hero:after{background:linear-gradient(180deg,#170d07ef,transparent 20%,transparent 32%,#1c130eaa 48%,#21170f 64%),linear-gradient(90deg,#21170f33,transparent 30% 70%,#21170f33)}
+  .amber .hero-inner{min-height:clamp(550px,calc(100svh - var(--bar)),955px)}
+  .amber .back{font-size:.79rem}
+  .amber .intro{width:100%}
+  .amber h1{font-size:clamp(3.8rem,17vw,5.2rem);margin:8px auto 10px}
+  .flavor{font-size:clamp(1.54rem,6.6vw,2.2rem)}
+  .amber .lead{font-size:.86rem;line-height:1.55;max-width:27em;margin:16px auto 0}
+  .amber .hero-actions .primary{display:inline-flex;color:#f2c98c;min-height:44px;background:none;box-shadow:none;padding:4px 8px;font-size:.82rem}
+  .amber .hero-actions .text-link{display:none}
+  .amber .hero-actions{margin-top:6px}
+  .amber .place{font-size:.53rem;letter-spacing:.1em}
+  .amber .mobile-bar a{font-size:.82rem}
+  .amber .heading>p{font-size:.81rem}
+  .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .filters button{font-size:.735rem;padding:8px 1px;min-height:44px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+  .products h3{font-size:clamp(1.14rem,5vw,1.5rem)}
+  .products small{font-size:.58rem;margin:16px 0 8px}
+  .products .text-link{gap:8px;font-size:.78rem}
+  .product-picture svg{width:30px;height:30px;padding:7px;right:7px;bottom:7px}
+  #contato p:not(.eyebrow){font-size:.88rem}
+  #contato a{margin:16px 0 0}
+}
+@media(max-width:740px) and (max-height:735px){
+  .amber .lead{display:none}
+  .amber .hero-photo{height:72%}
+  .amber .hero:after{background:linear-gradient(180deg,#170d07ef,transparent 20%,transparent 38%,#1c130ebd 56%,#21170f 71%)}
+  .amber .hero-actions{margin:2px 0}
+  .amber h1{font-size:3.6rem}
+}
+@media(hover:hover) and (pointer:fine){
+  .filters button[aria-pressed=false]:hover{background:#e9d1b0}
+  .amber .gold:hover{background:#fad9ac}
+  .back:hover{color:var(--accent)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .amber h1 [data-emporio]{display:block;animation:amber-title 1.25s cubic-bezier(.15,.74,.25,1)}
+  .amber h1:before{position:absolute;content:"";inset:-30% -25%;background:radial-gradient(ellipse,#ffc27166,transparent 70%);opacity:0;animation:light 2.4s ease-out;pointer-events:none}
+  .amber .hero-photo img:first-child:not(.art){animation:amber-photo 4.6s ease-out}
+  .product-picture img,.filters button{transition:transform .55s ease,background-color .24s}
+  @media(hover:hover) and (pointer:fine){
+    .product-picture:hover img{transform:scale(1.055)}
+  }
+}
+@keyframes amber-title{from{transform:translateY(16px);opacity:.4}}
+@keyframes amber-photo{from{transform:scale(1.055)}}
