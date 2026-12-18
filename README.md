@@ -1,7 +1,7 @@
 # salao-henderson-reis
 Salão Henderson Reis | Website institucional premium, autoridade profissional, tradição em Valinhos e agendamento via WhatsApp. Engenharia e desenvolvimento OLEGARIO TECH.
 
-## OT Beauty Pro V0.1 · Royal Cinematic Signature
+## OT Beauty Pro V0.1.1 · Royal Signature
 
 Demonstração para revisão comercial. O HTML estático funciona direto do disco. Para simular o endereço do GitHub Pages, rode `python3 -m http.server 8811 --bind 127.0.0.1` na pasta imediatamente acima do repositório e abra [a prévia local](http://127.0.0.1:8811/salao-henderson-reis/). Não há dependências de execução, coleta de dados, formulários ou mapa incorporado.
 
@@ -14,10 +14,12 @@ Demonstração para revisão comercial. O HTML estático funciona direto do disc
 - A marca surge em 1,8 s. Os pontos de luz usam CSS uma única vez e saem do DOM em até 3,89 s após o início do script. Há 16 pontos até 940 px e 32 nas telas maiores. O site preserva a rolagem nativa, respeita a redução de movimento e não mantém um ciclo JavaScript por quadro.
 - Os eventos locais `whatsapp_click`, `service_interest`, `convenience_interest`, `directions_click` e `review_click` indicam intenção. Nenhum deles confirma reserva, compra ou entrega da mensagem. Não há transmissão a plataformas de terceiros.
 
-### Antes de publicar
+### Demonstração comercial
 
-1. Obter autorização para exibição pública dos ativos pessoais e a escolha final da marca. O repositório é público. A diretiva `noindex` não restringe acesso. Manter as legendas das imagens conceituais até substituí-las por fotografias autorizadas.
-2. Validar serviços, apresentação profissional, conveniência e canal comercial com Henderson. Confirmar endereço e horários antes de exibi-los. Manter desativados tempo de carreira, avaliações, estrelas e números sem comprovação.
-3. Homologar o Perfil da Empresa, a rota e as avaliações. Preencher os campos de `GOOGLE` apenas com destinos aprovados. Conferir o destino do QR antes de informar o caminho da imagem. Validar cada link e a leitura física do código.
-4. Conferir o layout e o WhatsApp em Android e iOS reais. Revisar acessibilidade com leitor de tela. Repetir Lighthouse e verificar os links sob o caminho definitivo. Medir INP em campo apenas após autorização para o método de medição. Meta de até 200 ms no percentil 75.
-5. Aguardar aprovação expressa para merge e publicação. Só então definir a URL canônica, preencher dados estruturados locais com fatos verificados e revisar a diretiva de indexação.
+A demonstração usa GitHub Pages em `main` e `/(root)`. O marcador de versão está em `data-release`. Manter `noindex` nesta etapa e as legendas das imagens conceituais. A diretiva de indexação não restringe o acesso público.
+
+- Perfil do Google, rota, avaliações e formulário verificados em 18/12/2026. A nota e a contagem são uma fotografia da data indicada. Na revisão dos dados, atualizar também a data de consulta, o horário e o endereço. Não substituir o WhatsApp comercial pelo telefone do Maps sem confirmação.
+- O QR local aponta para o formulário de avaliação. Se o destino mudar, gerar o PNG novamente, conferir a leitura e revisar o endereço em `GOOGLE`.
+- Deixar `YEARS = None` até confirmação. O contador é opcional e mostra o valor confirmado sem animação quando há preferência por movimento reduzido ou JavaScript desativado.
+- A opção de marca permanece em avaliação. Confirmar os serviços antes de promovê-los individualmente. A mini conveniência está em implantação.
+- Revisar em celulares reais e com leitor de tela. Medir INP em campo apenas após aprovação da mensuração. Meta de até 200 ms no percentil 75.

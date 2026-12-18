@@ -1,7 +1,7 @@
 .progress{position:fixed;top:0;left:0;right:0;z-index:7;height:2px;transform-origin:left;transform:scaleX(0);background:var(--champagne);pointer-events:none}
 .dust,.dust i,.brand:before{position:absolute;pointer-events:none}
 .dust{inset:0 -55%}
-.dust i{width:var(--size);height:var(--size);border-radius:50%;background:#ffe4a7;box-shadow:0 0 5px 1px #eab25c;opacity:0}
+.dust i{width:var(--size);height:var(--size);border-radius:50%;background:#ffe4a7;box-shadow:0 0 5px 1px #ebbe76;opacity:0}
 @media (hover:hover) and (pointer:fine){
   nav a:hover:after{transform:scaleX(1)}
   .line:hover,.round:hover{background:var(--champagne);color:var(--onyx)}
@@ -14,7 +14,7 @@
   html{scroll-behavior:smooth}
   .top:after{transform-origin:left;animation:draw 1.2s ease .4s backwards}
   .intro .rule{transform-origin:left;animation:draw .92s ease .3s backwards}
-  .brand:before{content:"";inset:-12% -52%;background:radial-gradient(ellipse,#f3ab475c,transparent 65%);opacity:0;animation:light 1.8s ease-out}
+  .brand:before{content:"";inset:-12% -52%;background:radial-gradient(ellipse,#f2c38366,transparent 65%);opacity:0;animation:light 1.8s ease-out}
   .brand img{animation:awaken 1.8s both}
   .dust i{animation:drift var(--duration) ease-out var(--delay) both}
   .enter{animation:enter .7s cubic-bezier(.2,.64,.32,1) var(--delay,0s) backwards}

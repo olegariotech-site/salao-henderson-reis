@@ -10,13 +10,13 @@
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < count; i++) {
       const grain = document.createElement('i');
-      const side = i % 2 ? 8 : 59;
-      grain.style.left = random(side, side + 34) + '%';
-      grain.style.top = random(20, 100) + '%';
+      const side = i % 2 ? 16 : 65;
+      grain.style.left = random(side, side + 19) + '%';
+      grain.style.top = random(23, 91) + '%';
       for (const [name, value] of Object.entries({
         size: random(1, 2.7) + 'px', duration: random(1350, 2780) + 'ms',
-        delay: random(340, 940) + 'ms', dx: random(-15, 15) + 'px',
-        dy: random(-54, -25) + 'px', alpha: random(.38, .96)
+        delay: random(390, 850) + 'ms', dx: random(-15, 15) + 'px',
+        dy: random(-54, -25) + 'px', alpha: random(.56, .96)
       })) grain.style.setProperty('--' + name, value);
       fragment.append(grain);
     }
@@ -25,6 +25,25 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) clear(); });
     reduced.addEventListener?.('change', clear);
     if ('IntersectionObserver' in window) {
+      const counter = document.querySelector('[data-years]');
+      if (counter) {
+        const years = Number(counter.dataset.years);
+        const label = counter.querySelector('b');
+        const watch = new IntersectionObserver(entries => {
+          if (!entries.some(entry => entry.isIntersecting)) return;
+          watch.disconnect();
+          if (reduced.matches || document.hidden) return;
+          const start = performance.now();
+          function tick(now) {
+            const done = reduced.matches || document.hidden;
+            const part = done ? 1 : Math.min(1, Math.max(0, (now - start) / 900));
+            label.textContent = Math.round(years * (1 - (1 - part) ** 3));
+            if (part < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+        watch.observe(counter);
+      }
       const observer = new IntersectionObserver(entries => {
         for (const { target, isIntersecting } of entries) {
           if (isIntersecting) {

@@ -29,7 +29,7 @@
     if (service) signal('service_interest', { service });
     if (whatsapp === 'loja') signal('convenience_interest', {});
     if (google === 'directions') signal('directions_click', {});
-    if (google === 'reviews') signal('review_click', {});
+    if (google === 'reviews' || google === 'write') signal('review_click', { action: google });
   });
 
   // Fotos sob demanda. O retrato permanece no HTML mesmo sem scripts.
