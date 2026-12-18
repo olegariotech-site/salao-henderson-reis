@@ -63,7 +63,7 @@
     current = index;
     controls.querySelector('b').textContent = String(index + 1).padStart(2, '0');
     controls.style.setProperty('--fraction', (index + 1) / slides.length);
-    controls.querySelector('.slide-note').textContent = index && !hero.closest('.amber') ? 'Imagem ilustrativa · IA' : '';
+    controls.querySelector('.slide-note').textContent = index && !hero.closest('.amber') ? 'Imagem conceitual' : '';
     status.textContent = (index + 1) + ' de ' + slides.length + '. ' + photo.alt;
   }
   controls.querySelector('.prev').addEventListener('click', () => showSlide(-1));
@@ -103,7 +103,7 @@
     img.alt = link.querySelector('img').alt;
     img.src = link.href;
     dialog.querySelector('.large').replaceChildren(img);
-    dialog.querySelector('[aria-live]').textContent = img.alt + ' · Ilustração por IA';
+    dialog.querySelector('[aria-live]').textContent = img.alt;
   }
   links.forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');

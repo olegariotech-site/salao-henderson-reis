@@ -42,3 +42,7 @@ O [Empório](http://127.0.0.1:8811/salao-henderson-reis/emporio/) usa o mesmo me
 ### Retomada Hipásia
 
 Refinamentos documentais e de navegação em branch de desenvolvimento, sem merge. Verificações estáticas de caminhos e WhatsApp, ausência de indexação e consistência de dados. Lighthouse e homologação em navegadores/dispositivos continuam necessários antes da publicação. A aprovação definitiva da identidade, premiação e os horários do Empório permanecem pendentes.
+
+### V0.2.1 — Visual Cleanup & OT Footer
+
+Remoção das numerações e selos sobre os cards de serviços, com informação de origem das imagens preservada em notas de seção. O catálogo mantém as categorias, sem adicionar numeração. Rodapé de ambas as páginas usa o monograma WebP institucional original de `ot-sales-pro-rodrigo-zani`, com assinatura Engenharia digital por Olegario Tech. Sem mudanças nas jornadas comerciais.
