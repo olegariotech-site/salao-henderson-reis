@@ -1,0 +1,60 @@
+.progress{position:fixed;top:0;left:0;right:0;z-index:7;height:2px;transform-origin:left;transform:scaleX(0);background:var(--champagne);pointer-events:none}
+.dust,.dust i,.brand:before{position:absolute;pointer-events:none}
+.dust{inset:0 -55%}
+.dust i{width:var(--size);height:var(--size);border-radius:50%;background:#ffe4a7;box-shadow:0 0 5px 1px #ebbe76;opacity:0}
+@media (hover:hover) and (pointer:fine){
+  nav a:hover:after{transform:scaleX(1)}
+  .line:hover,.round:hover{background:var(--champagne);color:var(--onyx)}
+  .gold:hover{background:#f0d4a9}
+  .text-link:hover,.place:hover,summary:hover,.options a:hover,footer a:hover{color:var(--accent)}
+  .card:hover:after{border-color:var(--champagne);box-shadow:inset 0 0 24px #d8b88a2b}
+}
+.button:active,.card:active,.round:active,.options a:active{opacity:.78}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .top:after{transform-origin:left;animation:draw 1.2s ease .4s backwards}
+  .intro .rule{transform-origin:left;animation:draw .92s ease .3s backwards}
+  .brand:before{content:"";inset:-12% -52%;background:radial-gradient(ellipse,#f2c38366,transparent 65%);opacity:0;animation:light 1.8s ease-out}
+  .brand img{animation:awaken 1.8s both}
+  .dust i{animation:drift var(--duration) ease-out var(--delay) both}
+  .enter{animation:enter .7s cubic-bezier(.2,.64,.32,1) var(--delay,0s) backwards}
+  .enter .rule{animation:draw .75s ease-out;transform-origin:left}
+  .enter:focus-within,.enter:focus{animation:none}
+  .cards .enter:nth-child(2),.mosaic .enter:nth-child(even){--delay:90ms}
+  .cards .enter:nth-child(3){--delay:170ms}
+  .button,.round,nav a:after,.text-link,.options a,.counter span:before,.card,.card:after,.mosaic img,.card img{transition:transform .32s ease,background-color .24s,color .24s,border-color .24s,box-shadow .32s}
+  .hero-photo img+img{animation:crossfade .55s ease-out}
+  @supports (animation-timeline:scroll()){
+    .progress{animation:draw linear both;animation-timeline:scroll(root)}
+  }
+  @media (hover:hover) and (pointer:fine){
+    .card:hover{transform:translateY(-5px)}
+    .mosaic a:hover img,.card:hover img{transform:scale(1.04)}
+    .button:hover{transform:translateY(-2px)}
+  }
+  @media(min-width:941px){
+    @supports (animation-timeline:view()){
+      .depth img{animation:depth linear both;animation-timeline:view()}
+    }
+  }
+  @media(max-width:940px){
+    .enter{animation-duration:.46s;--distance:10px}
+    .cards .enter:nth-child(n),.mosaic .enter:nth-child(n){--delay:0s}
+  }
+}
+@keyframes awaken{
+  0%,22%{opacity:.09;transform:scale(.92)}
+  67%{opacity:1;transform:scale(1.035)}
+  100%{opacity:1;transform:none}
+}
+@keyframes light{0%,100%{opacity:0;transform:scale(.6)}22%{opacity:.5}56%{opacity:.83;transform:scale(1.15)}}
+@keyframes drift{
+  0%{opacity:0;transform:translate(0,6px) scale(.5)}
+  32%{opacity:var(--alpha)}
+  62%{transform:translate(var(--dx),-12px)}
+  100%{opacity:0;transform:translate(calc(var(--dx) * .6),var(--dy)) scale(.3)}
+}
+@keyframes enter{from{opacity:.1;transform:translateY(var(--distance,24px))}to{opacity:1;transform:none}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes crossfade{from{opacity:0}to{opacity:1}}
+@keyframes depth{from{transform:translateY(-3%) scale(1.08)}to{transform:translateY(3%) scale(1.08)}}
